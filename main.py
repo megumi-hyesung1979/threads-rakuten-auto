@@ -139,7 +139,7 @@ def home():
 
                 message = client.messages.create(
                     model="claude-haiku-5-5",
-                    max_tokens=600,
+                    max_tokens=1200,
                     system=(
                         "あなたはThreadsと楽天アフィリエイトに詳しい"
                         "日本語のSNSライターです。"
