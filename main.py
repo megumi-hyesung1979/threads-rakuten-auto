@@ -19,8 +19,10 @@ HTML = """
         label { display: block; margin-top: 16px; font-weight: bold; }
         input, textarea { width: 100%; box-sizing: border-box; padding: 12px; margin-top: 6px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
         textarea { min-height: 80px; }
-        button { margin-top: 20px; padding: 13px 22px; border: 0; border-radius: 8px; background: #222; color: white; font-size: 16px; }
-        .result { background: white; padding: 16px; border-radius: 8px; margin-top: 24px; white-space: pre-wrap; }
+        button { margin-top: 20px; padding: 13px 22px; border: 0; border-radius: 8px; background: #222; color: white; font-size: 16px; cursor: pointer; }
+        .result { background: white; padding: 16px; border-radius: 8px; margin-top: 24px; }
+        #postText { width: 100%; min-height: 180px; box-sizing: border-box; white-space: pre-wrap; }
+        .copy-button { background: #1677cc; }
     </style>
 </head>
 <body>
@@ -49,9 +51,25 @@ HTML = """
     {% if post %}
     <div class="result">
         <h2>投稿文の下書き</h2>
-        {{ post }}
+        <textarea id="postText" readonly>{{ post }}</textarea>
+        <button type="button" class="copy-button" onclick="copyPost()">投稿文をコピー</button>
+        <p id="copyMessage"></p>
     </div>
     {% endif %}
+
+    <script>
+    function copyPost() {
+        const text = document.getElementById("postText").value;
+        navigator.clipboard.writeText(text).then(() => {
+            document.getElementById("copyMessage").textContent = "コピーしました！";
+        }).catch(() => {
+            const box = document.getElementById("postText");
+            box.select();
+            document.execCommand("copy");
+            document.getElementById("copyMessage").textContent = "コピーしました！";
+        });
+    }
+    </script>
 </body>
 </html>
 """
@@ -74,7 +92,7 @@ def home():
             f"{features}\n"
             f"価格：{price}\n\n"
             f"気になる方はこちらからチェックできます。\n{url}\n\n"
-            f"※これはテンプレートによる下書きです。投稿前に内容を確認してください。"
+            f"※投稿前に内容とリンクを確認してください。"
         )
 
     return render_template_string(HTML, post=post)
